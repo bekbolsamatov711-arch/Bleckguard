@@ -11,10 +11,11 @@
 .nebula-c{width:62vmax;height:62vmax;right:2vw;bottom:-31vmax;background:radial-gradient(ellipse 46% 30% at 48% 46%,rgba(80,150,240,.28) 0,rgba(80,150,240,0) 72%),radial-gradient(ellipse 30% 44% at 60% 56%,rgba(40,190,136,.19) 0,rgba(40,190,136,0) 72%),radial-gradient(circle at 50% 50%,rgba(42,102,178,.36) 0,rgba(18,58,104,.16) 40%,rgba(5,11,10,0) 70%);animation:nebulaC 30s ease-in-out infinite alternate}
 
 /* Планета: чёткий терминатор, кратеры, атмосферный ободок, кольцо и луна */
-.planet{position:absolute;width:clamp(230px,26vw,430px);aspect-ratio:1;left:2.5vw;bottom:-4vw;border-radius:50%;opacity:.94;background:radial-gradient(circle at 69% 27%,rgba(200,255,234,.92) 0,rgba(112,238,192,.52) 4%,rgba(40,150,115,.28) 9%,rgba(40,150,115,0) 17%),radial-gradient(circle at 31% 58%,rgba(150,255,215,.16) 0 5.5%,rgba(150,255,215,.04) 6.6%,transparent 8.2%),radial-gradient(circle at 45% 36%,rgba(150,255,215,.12) 0 3%,transparent 4.4%),radial-gradient(circle at 63% 68%,rgba(150,255,215,.13) 0 4%,transparent 5.3%),radial-gradient(circle at 76% 50%,rgba(150,255,215,.1) 0 2.6%,transparent 4%),radial-gradient(circle at 24% 30%,rgba(0,0,0,.42) 0 4%,transparent 5.4%),radial-gradient(circle at 70% 28%,#247560 0,#144336 22%,#0a211b 48%,#020807 76%);box-shadow:inset -34px -38px 70px rgba(0,0,0,.92),inset 12px 12px 30px rgba(120,255,205,.17),inset 0 0 0 1px rgba(140,255,215,.24),0 0 38px rgba(78,240,167,.2),0 0 130px rgba(40,190,136,.15);animation:planetFloat 18s ease-in-out infinite alternate}
+.planet{--size:clamp(230px,26vw,430px);position:absolute;width:var(--size);aspect-ratio:1;left:2.5vw;bottom:-4vw;border-radius:50%;opacity:.94;background:radial-gradient(circle at 69% 27%,rgba(200,255,234,.92) 0,rgba(112,238,192,.52) 4%,rgba(40,150,115,.28) 9%,rgba(40,150,115,0) 17%),radial-gradient(circle at 31% 58%,rgba(150,255,215,.16) 0 5.5%,rgba(150,255,215,.04) 6.6%,transparent 8.2%),radial-gradient(circle at 45% 36%,rgba(150,255,215,.12) 0 3%,transparent 4.4%),radial-gradient(circle at 63% 68%,rgba(150,255,215,.13) 0 4%,transparent 5.3%),radial-gradient(circle at 76% 50%,rgba(150,255,215,.1) 0 2.6%,transparent 4%),radial-gradient(circle at 24% 30%,rgba(0,0,0,.42) 0 4%,transparent 5.4%),radial-gradient(circle at 70% 28%,#247560 0,#144336 22%,#0a211b 48%,#020807 76%);box-shadow:inset -34px -38px 70px rgba(0,0,0,.92),inset 12px 12px 30px rgba(120,255,205,.17),inset 0 0 0 1px rgba(140,255,215,.24),0 0 38px rgba(78,240,167,.2),0 0 130px rgba(40,190,136,.15);animation:planetFloat 18s ease-in-out infinite alternate}
 .planet .ring{position:absolute;left:50%;top:50%;width:172%;height:44%;margin:-22% 0 0 -86%;border-radius:50%;border:1px solid rgba(140,255,215,.36);box-shadow:0 0 12px rgba(78,240,167,.24),inset 0 0 12px rgba(78,240,167,.12);transform:rotate(-24deg);pointer-events:none}
 .planet .ring:before{content:"";position:absolute;inset:13% 6%;border-radius:50%;border:1px dashed rgba(140,255,215,.24)}
-.planet .moon{position:absolute;top:3%;right:-11%;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 32%,#e6fff5 0,#72bda5 44%,#14342b 100%);box-shadow:0 0 10px rgba(160,255,225,.6);animation:moonFloat 9s ease-in-out infinite alternate}
+.planet:before{content:"";position:absolute;inset:-12%;border:1px dashed rgba(140,255,215,.15);border-radius:50%;pointer-events:none}
+.planet .moon{position:absolute;left:50%;top:50%;width:8%;aspect-ratio:1;margin:-4% 0 0 -4%;border-radius:50%;background:radial-gradient(circle at 35% 32%,#e6fff5 0,#72bda5 44%,#14342b 100%);box-shadow:0 0 10px rgba(160,255,225,.6);opacity:.92;transform:rotate(0deg) translateX(calc(var(--size)*.62)) rotate(0deg);animation:moonOrbit 14s linear infinite}
 
 /* Звёзды: плотнее и с резкими краями */
 .stars{position:absolute;inset:-12%;background-repeat:repeat;will-change:transform,opacity}
@@ -47,25 +48,25 @@
 /* Падающие звёзды: 8 метеоров с индивидуальным курсом и частым расписанием */
 .shooting-star{--dx:-280px;--dy:185px;--rot:-33deg;position:absolute;width:var(--len,130px);height:2px;border-radius:999px;background:linear-gradient(90deg,#fff 0,rgba(246,255,252,.98) 14%,rgba(170,255,220,.8) 42%,rgba(78,240,167,.32) 72%,rgba(78,240,167,0) 100%);box-shadow:0 0 8px rgba(190,255,230,.6);opacity:0;transform:rotate(var(--rot));transform-origin:right center;will-change:transform,opacity;animation:shoot var(--dur,6s) linear var(--delay,0s) infinite}
 .shooting-star:after{content:"";position:absolute;top:50%;left:0;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(210,255,240,.95),0 0 18px 3px rgba(78,240,167,.75)}
-.star-1{top:8%;left:64%;--len:150px;--dur:4.4s;--delay:.2s;--dx:-300px;--dy:195px;--rot:-33deg}
-.star-2{top:18%;left:88%;--len:110px;--dur:5.6s;--delay:1.4s;--dx:-220px;--dy:150px;--rot:-34deg}
-.star-3{top:38%;left:78%;--len:135px;--dur:6.2s;--delay:2.3s;--dx:-270px;--dy:190px;--rot:-35deg}
-.star-4{top:52%;left:58%;--len:95px;--dur:4.8s;--delay:3s;--dx:-180px;--dy:130px;--rot:-36deg}
-.star-5{top:6%;left:42%;--len:120px;--dur:7s;--delay:.8s;--dx:-240px;--dy:210px;--rot:-41deg}
-.star-6{top:28%;left:96%;--len:100px;--dur:5.2s;--delay:4.1s;--dx:-200px;--dy:150px;--rot:-37deg}
-.star-7{top:62%;left:84%;--len:145px;--dur:6.6s;--delay:2.9s;--dx:-280px;--dy:200px;--rot:-35deg}
-.star-8{top:14%;left:74%;--len:85px;--dur:7.6s;--delay:5.5s;--dx:-170px;--dy:120px;--rot:-35deg}
+.star-1{top:-12%;left:66%;--len:150px;--dur:4.4s;--delay:.2s;--dx:-320px;--dy:215px;--rot:-33deg}
+.star-2{top:24%;left:108%;--len:110px;--dur:5.6s;--delay:1.4s;--dx:-240px;--dy:160px;--rot:-34deg}
+.star-3{top:-10%;left:82%;--len:135px;--dur:6.2s;--delay:2.3s;--dx:-300px;--dy:210px;--rot:-35deg}
+.star-4{top:-9%;left:52%;--len:95px;--dur:4.8s;--delay:3s;--dx:-215px;--dy:155px;--rot:-36deg}
+.star-5{top:6%;left:107%;--len:120px;--dur:7s;--delay:.8s;--dx:-270px;--dy:235px;--rot:-41deg}
+.star-6{top:38%;left:108%;--len:100px;--dur:5.2s;--delay:4.1s;--dx:-215px;--dy:165px;--rot:-37deg}
+.star-7{top:-12%;left:90%;--len:145px;--dur:6.6s;--delay:2.9s;--dx:-310px;--dy:225px;--rot:-35deg}
+.star-8{top:-7%;left:76%;--len:85px;--dur:7.6s;--delay:5.5s;--dx:-195px;--dy:140px;--rot:-35deg}
 
 .cosmos:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,10,.32) 0,rgba(5,11,10,.07) 42%,rgba(5,11,10,0) 64%,rgba(5,11,10,.08) 100%),radial-gradient(ellipse at center,transparent 40%,rgba(2,6,5,.5) 100%);pointer-events:none}
 @keyframes nebulaA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-7vw,5vh,0) scale(1.14)}}
 @keyframes nebulaB{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(8vw,-7vh,0) scale(.92)}}
 @keyframes nebulaC{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(-5vw,-6vh,0) scale(1.12)}}
 @keyframes planetFloat{from{transform:translate3d(0,6px,0)}to{transform:translate3d(0,-12px,0)}}
-@keyframes moonFloat{from{transform:translate3d(0,-4px,0)}to{transform:translate3d(0,5px,0)}}
+@keyframes moonOrbit{from{transform:rotate(0deg) translateX(calc(var(--size)*.62)) rotate(0deg)}to{transform:rotate(360deg) translateX(calc(var(--size)*.62)) rotate(-360deg)}}
 @keyframes starDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2.2%,1.6%,0) scale(1.04)}}
 @keyframes starTwinkle{from{opacity:.58}to{opacity:1}}
 @keyframes sparkle{from{opacity:.35;transform:scale(.72) rotate(0)}to{opacity:1;transform:scale(1.12) rotate(8deg)}}
 @keyframes orbitSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes shoot{0%,50%{opacity:0;transform:translate3d(0,0,0) rotate(var(--rot))}51%{opacity:0}52%{opacity:1}76%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot))}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot))}}
-@media(max-width:800px){.nebula-a{width:130vmax;height:130vmax;right:-60vmax;top:-45vmax}.nebula-b{width:120vmax;height:120vmax;left:-55vmax;top:30vh}.nebula-c{width:100vmax;height:100vmax;right:-30vmax;bottom:-35vmax}.planet{width:200px;left:-58px;bottom:2vh;opacity:.6}.orbit{left:76%;top:6%;width:115vw}.orbit-b,.orbit-c{display:none}.sparkle-1{top:9%;left:9%}.sparkle-2{top:20%;left:84%}.sparkle-3,.sparkle-5{display:none}.sparkle-4{top:76%;left:72%}.star-4,.star-8{display:none}}
+@keyframes shoot{0%,46%{opacity:0;transform:translate3d(0,0,0) rotate(var(--rot))}54%{opacity:1}68%{opacity:1}78%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot))}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot))}}
+@media(max-width:800px){.nebula-a{width:130vmax;height:130vmax;right:-60vmax;top:-45vmax}.nebula-b{width:120vmax;height:120vmax;left:-55vmax;top:30vh}.nebula-c{width:100vmax;height:100vmax;right:-30vmax;bottom:-35vmax}.planet{--size:200px;width:var(--size);left:-58px;bottom:2vh;opacity:.6}.orbit{left:76%;top:6%;width:115vw}.orbit-b,.orbit-c{display:none}.sparkle-1{top:9%;left:9%}.sparkle-2{top:20%;left:84%}.sparkle-3,.sparkle-5{display:none}.sparkle-4{top:76%;left:72%}.star-4,.star-8{display:none}}
 @media(prefers-reduced-motion:reduce){.cosmos *{animation:none!important}.shooting-star{display:none}}
