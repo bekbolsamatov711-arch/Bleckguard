@@ -1,33 +1,593 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="PassShield — локальная проверка стойкости паролей, генератор и проверка известных утечек.">
-<meta property="og:type" content="website"><meta property="og:title" content="PassShield — проверка паролей"><meta property="og:description" content="Проверка пароля прямо в браузере без сохранения данных."><meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PassShield — проверка паролей">
+<meta property="og:description" content="Проверка пароля прямо в браузере без сохранения данных.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#202020">
 <title>PASS SHIELD — проверка паролей · k-anonymity</title>
-<style>:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#f5f5f5;background:#202020}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0,#383838 0,#202020 38%,#171717 100%);min-height:100vh}main{max-width:1120px;margin:auto;padding:26px 28px 54px}header{position:relative;overflow:hidden;border:1px solid #444;border-radius:18px;padding:24px 28px 30px;margin-bottom:20px;background:linear-gradient(120deg,#171717,#2b2b2b);box-shadow:0 20px 60px #0008}header:after{content:'';position:absolute;width:360px;height:360px;right:-110px;top:-180px;border:1px solid #555;border-radius:50%;box-shadow:0 0 0 22px #ffffff05,0 0 0 44px #ffffff03}header h1{position:relative;z-index:1;font-size:30px;letter-spacing:.02em;margin:0 0 10px;font-weight:650}header p{position:relative;z-index:1;max-width:620px;line-height:1.55}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.muted{color:#a7a7a7;font-size:13px}.card{border:1px solid #444;border-radius:14px;padding:22px;margin:16px 0;background:#242424cc;box-shadow:0 12px 30px #0003;animation:rise .45s ease both}.card h2{font-size:18px;margin:0 0 16px;color:#fff}.card h3{font-size:15px;margin:18px 0 8px;color:#ddd}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;color:#bbb}input,select,button{font:inherit;border:1px solid #555;border-radius:7px;padding:10px;background:#1a1a1a;color:#f5f5f5}input::placeholder{color:#777}button{cursor:pointer;transition:transform .18s,background .18s,border-color .18s}button:hover{background:#333;border-color:#888;transform:translateY(-1px)}.password-row{display:flex;gap:8px}.password-row input{flex:1}.meter{height:13px;border:1px solid #555;border-radius:8px;overflow:hidden;background:#111;margin:13px 0}.meter i{height:100%;display:block;width:0;transition:width .25s,background .25s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{border:1px solid #444;padding:12px;border-radius:9px;background:#1b1b1b;color:#aaa}.stat b{display:block;color:#fff;font-size:17px;margin-top:4px}.warn{margin:10px 0;padding-left:22px;color:#ccc}.ok,.bad{color:#fff}.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button.active{background:#e8e8e8;color:#111;font-weight:700}.generator-output{font-family:Consolas,monospace;font-size:17px;width:100%;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #444;padding:10px;text-align:left}th{color:#ddd}td{color:#bbb}footer{border-top:1px solid #444;margin-top:28px;padding-top:16px;text-align:center;color:#888;font-size:13px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(max-width:680px){main{padding:16px 12px 40px}header h1{font-size:23px}.grid,.stats{grid-template-columns:1fr}.password-row{flex-direction:column}.password-row button{width:100%}}</style></head>
-<body><main>
-<header><div class="muted" style="letter-spacing:.14em;margin-bottom:18px">PASS SHIELD / LOCAL SECURITY</div><h1>PASS SHIELD — проверка паролей · k-anonymity</h1><p class="muted">Локальная оценка, проверка известных утечек и генерация замены в одном HTML-файле.</p><div class="row"><span class="muted">Zero-Storage</span><span class="muted">·</span><span class="muted">SHA-1 только для HIBP</span><span class="muted">·</span><span class="muted">Web Crypto API</span></div></header>
-<section class="card"><h2>1. Проверка пароля</h2>
-<div class="password-row"><input id="password" type="password" autocomplete="off" placeholder="Введите пароль для локальной проверки"><button id="show">Показать</button></div>
-<div class="grid" style="margin-top:12px"><div class="field"><label>Имя (необязательно)</label><input id="name"></div><div class="field"><label>Год рождения</label><input id="year" inputmode="numeric"></div><div class="field"><label>Никнейм</label><input id="nick"></div><div class="field"><label>Питомец</label><input id="pet"></div></div>
-<div class="meter"><i id="bar"></i></div><b id="grade">Введите пароль</b><div class="stats" style="margin-top:12px"><div class="stat">Энтропия<b id="entropy">—</b></div><div class="stat">Перебор на GPU<b id="crack">—</b></div><div class="stat">Оценка стоимости <small>(курс ЦБ)</small><b id="cost">—</b></div></div><ul id="warnings" class="warn"><li class="muted">Предупреждения появятся здесь.</li></ul>
-<button id="hibp">Проверить утечки (HIBP)</button> <span id="hibpResult" class="muted"></span></section>
-<section class="card"><h2>2. Генератор</h2><div class="tabs"><button class="active" data-tab="random">Случайный пароль</button><button data-tab="phrase">Фраза Diceware</button></div><div id="random"><div class="row"><label>Длина <select id="length"></select></label><label><input id="special" type="checkbox" checked> спецсимволы</label></div></div><div id="phrase" hidden><label>Количество слов <select id="words"><option>4</option><option>5</option><option>6</option></select></label></div><button id="generate" style="margin-top:12px">Сгенерировать</button><input id="generated" class="generator-output" readonly placeholder="Результат"><button id="copy">Копировать в буфер</button><span id="copyState" class="muted"></span><div id="generatedInfo" class="muted"></div></section>
-<section class="card"><h2>3. Сравнение «Пароль А / Пароль Б»</h2><div class="grid"><div class="field"><label>Пароль А</label><input id="a" type="password"></div><div class="field"><label>Пароль Б</label><input id="b" type="password"></div></div><p id="compare" class="muted">Введите оба пароля.</p></section>
-<section class="card"><h2>4. Как это работает</h2><table><tr><th>Функция</th><th>Принцип</th></tr><tr><td>Локальная оценка</td><td>Пароль и личный контекст обрабатываются только в текущей вкладке.</td></tr><tr><td>k-anonymity</td><td>В HIBP отправляются только первые 5 символов SHA-1, сам пароль и полный хеш не отправляются.</td></tr><tr><td>Генерация</td><td>Используется crypto.getRandomValues(), а не Math.random().</td></tr><tr><td>Приватность</td><td>Нет localStorage, cookies и журналов. После закрытия вкладки введённые данные исчезают.</td></tr></table><h3>Практические рекомендации</h3><ul class="warn"><li>Для важных аккаунтов используйте уникальную длинную фразу и включите 2FA.</li><li>Замены вроде <b>a→@</b> и добавление года предсказуемы, поэтому PassShield отдельно отмечает такие мутации.</li><li>Оценка времени и стоимости перебора условная: реальная скорость зависит от алгоритма хеширования и оборудования сайта.</li></ul></section>
-<footer>PassShield · 2026 · концепт-макет</footer></main>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#f5f5f5;background:#202020}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 75% 0,#383838 0,#202020 38%,#171717 100%);min-height:100vh}
+main{max-width:1120px;margin:auto;padding:26px 28px 54px}
+header{position:relative;overflow:hidden;border:1px solid #444;border-radius:18px;padding:24px 28px 30px;margin-bottom:20px;background:linear-gradient(120deg,#171717,#2b2b2b);box-shadow:0 20px 60px #0008}
+header:after{content:'';position:absolute;width:360px;height:360px;right:-110px;top:-180px;border:1px solid #555;border-radius:50%;box-shadow:0 0 0 22px #ffffff05,0 0 0 44px #ffffff03}
+header h1{position:relative;z-index:1;font-size:30px;letter-spacing:.02em;margin:0 0 10px;font-weight:650}
+header p{position:relative;z-index:1;max-width:620px;line-height:1.55}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:#a7a7a7;font-size:13px}
+.card{border:1px solid #444;border-radius:14px;padding:22px;margin:16px 0;background:#242424cc;box-shadow:0 12px 30px #0003;animation:rise .45s ease both}
+.card h2{font-size:18px;margin:0 0 16px;color:#fff}
+.card h3{font-size:15px;margin:18px 0 8px;color:#ddd}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:13px;color:#bbb}
+input,select,button{font:inherit;border:1px solid #555;border-radius:7px;padding:10px;background:#1a1a1a;color:#f5f5f5}
+input::placeholder{color:#777}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #aaa;outline-offset:2px}
+button{cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
+button:hover{background:#333;border-color:#888;transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+.password-row{display:flex;gap:8px}
+.password-row input{flex:1;min-width:0}
+.meter{height:13px;border:1px solid #555;border-radius:8px;overflow:hidden;background:#111;margin:13px 0}
+.meter i{height:100%;display:block;width:0;background:#3a3a3a;transition:width .25s,background .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:1px solid #444;padding:12px;border-radius:9px;background:#1b1b1b;color:#aaa;min-width:0}
+.stat small{display:block;color:#7d7d7d;font-size:11px;line-height:1.35;margin-top:2px}
+.stat b{display:block;color:#fff;font-size:17px;margin-top:4px;overflow-wrap:anywhere}
+.warn{margin:10px 0;padding-left:22px;color:#ccc;line-height:1.55}
+.warn li{margin:3px 0}
+.ok,.bad{color:#fff;font-weight:600}
+.bad{text-decoration:underline;text-decoration-color:#777;text-underline-offset:3px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button.active{background:#e8e8e8;color:#111;font-weight:700}
+.generator-output{font-family:Consolas,monospace;font-size:17px;width:100%;margin-top:12px;overflow-wrap:anywhere}
+#copyState{margin-left:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #444;padding:10px;text-align:left;vertical-align:top}
+th{color:#ddd}
+td{color:#bbb}
+.note{margin:12px 0 0;color:#8d8d8d;font-size:12.5px;line-height:1.5}
+footer{border-top:1px solid #444;margin-top:28px;padding-top:16px;text-align:center;color:#888;font-size:13px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:680px){
+  main{padding:16px 12px 40px}
+  header{padding:20px 18px 24px}
+  header h1{font-size:23px;line-height:1.25}
+  .card{padding:18px 16px}
+  .grid,.stats{grid-template-columns:1fr}
+  .password-row{flex-direction:column}
+  .password-row button{width:100%}
+  .generator-output{font-size:15px}
+  #copyState{display:block;margin:8px 0 0}
+  table{font-size:13px}
+  td,th{padding:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="muted" style="letter-spacing:.14em;margin-bottom:18px">PASS SHIELD / LOCAL SECURITY</div>
+  <h1>PASS SHIELD — проверка паролей · k-anonymity</h1>
+  <p class="muted">Локальная оценка, проверка известных утечек и генерация замены в одном HTML-файле.</p>
+  <div class="row"><span class="muted">Zero-Storage</span><span class="muted">·</span><span class="muted">SHA-1 только для HIBP</span><span class="muted">·</span><span class="muted">Web Crypto API</span></div>
+</header>
+
+<section class="card" aria-labelledby="check-title">
+  <h2 id="check-title">1. Проверка пароля</h2>
+  <div class="password-row">
+    <input id="password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Введите пароль для локальной проверки" aria-label="Пароль">
+    <button id="show" type="button">Показать</button>
+  </div>
+
+  <div class="grid" style="margin-top:12px">
+    <div class="field"><label for="name">Имя (необязательно)</label><input id="name" type="text" autocomplete="off" maxlength="60" placeholder="Например, Артём"></div>
+    <div class="field"><label for="year">Год рождения</label><input id="year" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Например, 2010"></div>
+    <div class="field"><label for="nick">Никнейм</label><input id="nick" type="text" autocomplete="off" maxlength="60" placeholder="Например, archer"></div>
+    <div class="field"><label for="pet">Питомец</label><input id="pet" type="text" autocomplete="off" maxlength="60" placeholder="Например, Барсик"></div>
+  </div>
+
+  <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+  <b id="grade" aria-live="polite">Введите пароль</b>
+
+  <div class="stats" style="margin-top:12px">
+    <div class="stat">Энтропия<b id="entropy">—</b></div>
+    <div class="stat">Перебор на GPU<small>10¹⁰ попыток в секунду</small><b id="crack">—</b></div>
+    <div class="stat">Оценка стоимости<small title="Курс ЦБ РФ на 30.12.2026">курс ЦБ 82,0810 ₽/$</small><b id="cost">—</b></div>
+  </div>
+
+  <ul id="warnings" class="warn" aria-live="polite"><li class="muted">Предупреждения появятся здесь.</li></ul>
+  <button id="hibp" type="button">Проверить утечки (HIBP)</button>
+  <span id="hibpResult" class="muted" aria-live="polite"></span>
+  <p class="note">Имя, год, никнейм и питомец используются только для локальной проверки в этой вкладке и никуда не отправляются.</p>
+</section>
+
+<section class="card" aria-labelledby="gen-title">
+  <h2 id="gen-title">2. Генератор</h2>
+  <div class="tabs" role="tablist" aria-label="Режим генерации">
+    <button class="active" type="button" data-tab="random" role="tab" aria-selected="true">Случайный пароль</button>
+    <button type="button" data-tab="phrase" role="tab" aria-selected="false">Фраза Diceware</button>
+  </div>
+  <div id="random">
+    <div class="row">
+      <label for="length">Длина</label><select id="length"></select>
+      <label><input id="special" type="checkbox" checked> спецсимволы</label>
+    </div>
+  </div>
+  <div id="phrase" hidden>
+    <label for="words">Количество слов</label>
+    <select id="words"><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+  </div>
+  <div><button id="generate" type="button" style="margin-top:12px">Сгенерировать</button></div>
+  <input id="generated" class="generator-output" readonly placeholder="Результат" aria-label="Сгенерированный пароль">
+  <button id="copy" type="button">Копировать в буфер</button><span id="copyState" class="muted" aria-live="polite"></span>
+  <div id="generatedInfo" class="muted" style="margin-top:6px"></div>
+</section>
+
+<section class="card" aria-labelledby="compare-title">
+  <h2 id="compare-title">3. Сравнение «Пароль А / Пароль Б»</h2>
+  <div class="grid">
+    <div class="field"><label for="a">Пароль А</label><input id="a" type="password" autocomplete="off" placeholder="Введите первый пароль"></div>
+    <div class="field"><label for="b">Пароль Б</label><input id="b" type="password" autocomplete="off" placeholder="Введите второй пароль"></div>
+  </div>
+  <p id="compare" class="muted" aria-live="polite" style="line-height:1.6">Введите оба пароля.</p>
+</section>
+
+<section class="card" aria-labelledby="how-title">
+  <h2 id="how-title">4. Как это работает</h2>
+  <table>
+    <tr><th>Функция</th><th>Принцип</th></tr>
+    <tr><td>Локальная оценка</td><td>Пароль и личный контекст обрабатываются только в текущей вкладке.</td></tr>
+    <tr><td>k-anonymity</td><td>В HIBP отправляются только первые 5 символов SHA-1, сам пароль и полный хеш не отправляются.</td></tr>
+    <tr><td>Генерация</td><td>Используется crypto.getRandomValues(), а не Math.random().</td></tr>
+    <tr><td>Приватность</td><td>Нет localStorage, cookies и журналов. После закрытия вкладки введённые данные исчезают.</td></tr>
+  </table>
+  <h3>Практические рекомендации</h3>
+  <ul class="warn">
+    <li>Для важных аккаунтов используйте уникальную длинную фразу и включите 2FA.</li>
+    <li>Замены вроде <b>a→@</b> и добавление года предсказуемы, поэтому PassShield отдельно отмечает такие мутации.</li>
+    <li>Оценка времени и стоимости перебора условная: реальная скорость зависит от алгоритма хеширования и оборудования сайта.</li>
+  </ul>
+</section>
+
+<footer>PassShield · 2026 · концепт-макет</footer>
+</main>
+
 <script>
-const USD_RUB=81.9726; const $=id=>document.getElementById(id), map={a:'@',o:'0',e:'3',i:'1',s:'$'}, common=['123456','password','qwerty','йцукен','111111','12345678','admin','пароль','letmein','welcome'];
-const words=['север','облако','река','камень','сосна','ветер','чай','море','звезда','поле','снег','город','радуга','кофе','лес','мост','книга','солнце','луна','дорога','океан','яблоко','парус','земля','лампа','малина','берег','вишня','дом','трава','птица','утро','вечер','сапфир','пирог','поляна','мед','ручей','замок','зонт'];
-for(let n=12;n<=64;n++)$('length').add(new Option(n,n));
-function normalized(s){return s.toLowerCase().replace(/[а-яё]/g,c=>({'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'i','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'}[c]||c)).replace(/[408315$@]/g,c=>({'4':'a','0':'o','8':'b','3':'e','1':'i','5':'s','$':'s','@':'a'}[c]||c));}
-function estimate(p){let n=p.length;if(!n)return{bits:0,score:0};let pool=0;if(/[a-z]/i.test(p))pool+=26;if(/[а-яё]/i.test(p))pool+=33;if(/[A-ZА-ЯЁ]/.test(p))pool+=26;if(/\d/.test(p))pool+=10;if(/[^\p{L}\d]/u.test(p))pool+=32;let bits=Math.max(0,Math.round(n*Math.log2(pool||1)));let low=normalized(p),w=[];if(common.includes(low)||common.some(x=>normalized(low.replace(/[^\p{L}\d]/gu,''))===normalized(x)))w.push('Похоже на распространённый пароль или его простую мутацию.');if(/123456|qwerty|йцукен/i.test(low))w.push('Обнаружен известный шаблон клавиатуры или последовательность.');if(/(\d{2,4})\1|(.)\2{2,}/i.test(p))w.push('Есть повторяющиеся символы или цифры.');if(/(19|20)\d{2}/.test(p))w.push('В пароле есть дата или год.');['name','year','nick','pet'].forEach(id=>{let v=normalized($(id).value.trim());if(v&&low.includes(v))w.push('Пароль содержит личный контекст: '+($(id).previousElementSibling.textContent.toLowerCase())+'.');});let score=bits<28?0:bits<45?1:bits<65?2:bits<90?3:4;return{bits,score,w};}
-function render(p,target='password'){let r=estimate(p),labels=['Очень слабый','Слабый','Средний','Сильный','Надёжный'],colors=['#222','#555','#777','#999','#bbb'];if(target==='password'){$('bar').style.width=Math.min(100,r.score*25+5)+'%';$('bar').style.background=colors[r.score];$('grade').textContent=labels[r.score];$('entropy').textContent=r.bits+' бит';let sec=Math.pow(2,r.bits)/1e10;$('crack').textContent=time(sec);let usd=money(sec);$('cost').textContent='$'+usd+' / ₽'+Math.round(usd*USD_RUB).toLocaleString('ru-RU');$('warnings').innerHTML=r.w.length?r.w.map(x=>'<li>'+x+'</li>').join(''):'<li class="ok">Явных проблем не найдено.</li>';}return r;}
-function time(s){if(!isFinite(s)||s>3.15e15)return'миллиарды лет';if(s<1)return'меньше секунды';if(s<60)return Math.round(s)+' с';if(s<3600)return Math.round(s/60)+' мин';if(s<86400)return Math.round(s/3600)+' ч';if(s<31557600)return Math.round(s/86400)+' дн.';return Math.round(s/31557600)+' лет';}function money(s){if(s<1)return'0';return Math.max(1,Math.round(Math.log10(s+1)*12)).toString();}
-$('show').onclick=()=>{$('password').type=$('password').type==='password'?'text':'password';$('show').textContent=$('password').type==='password'?'Показать':'Скрыть'};['password','name','year','nick','pet'].forEach(id=>$(id).oninput=()=>render($('password').value));
-async function hibp(){let p=$('password').value;if(!p){$('hibpResult').textContent='Введите пароль.';return}$('hibpResult').textContent='Проверяю…';try{let h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(p)))).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase(),pre=h.slice(0,5),suf=h.slice(5),res=await fetch('https://api.pwnedpasswords.com/range/'+pre),text=await res.text(),found=text.split('\n').some(x=>x.split(':')[0].trim()===suf);$('hibpResult').textContent=found?'Найден в утечках':'Не найден';$('hibpResult').className=found?'bad':'ok';}catch(e){$('hibpResult').textContent='Нет доступа к API, локальная оценка работает';$('hibpResult').className='muted';}}$('hibp').onclick=hibp;
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('random').hidden=b.dataset.tab!=='random';$('phrase').hidden=b.dataset.tab!=='phrase';});
-function rand(max){return crypto.getRandomValues(new Uint32Array(1))[0]%max}function generate(){let out;if(!$('random').hidden){let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'+($('special').checked?'!@#$%^&*_-+=?':'');out=Array.from({length:+$('length').value},()=>chars[rand(chars.length)]).join('');}else{out=Array.from({length:+$('words').value},()=>words[rand(words.length)]).join('-')+rand(10)}$('generated').value=out;let r=estimate(out);$('generatedInfo').textContent='Оценка: '+r.bits+' бит · '+['Очень слабый','Слабый','Средний','Сильный','Надёжный'][r.score];}$('generate').onclick=generate;$('copy').onclick=async()=>{if($('generated').value){await navigator.clipboard.writeText($('generated').value);$('copyState').textContent='Скопировано';}};
-function compare(){let a=estimate($('a').value),b=estimate($('b').value);if(!$('a').value||!$('b').value){$('compare').textContent='Введите оба пароля.';return}let d=a.bits-b.bits,ratio=Math.pow(2,Math.abs(d));$('compare').textContent='Пароль A: '+a.bits+' бит, '+time(Math.pow(2,a.bits)/1e10)+' · Пароль B: '+b.bits+' бит, '+time(Math.pow(2,b.bits)/1e10)+' · Разница: '+Math.abs(d)+' бит. '+(d===0?'Стойкость примерно одинаковая.':(d>0?'A надёжнее примерно в '+(ratio>1e6?'очень большое число':Math.round(ratio))+' раз.':'B надёжнее примерно в '+(ratio>1e6?'очень большое число':Math.round(ratio))+' раз.'));}$('a').oninput=compare;$('b').oninput=compare;
-</script></body></html>
+(() => {
+  'use strict';
+
+  const USD_RUB = 82.0810;
+  const GPU_SPEED = 1e10;
+  const $ = id => document.getElementById(id);
+  const LABELS = ['Очень слабый', 'Слабый', 'Средний', 'Сильный', 'Надёжный'];
+  const BAR_COLORS = ['#3a3a3a', '#555', '#777', '#999', '#bbb'];
+
+  // Транслитерация и leet-замены нужны только для локального сравнения строк.
+  const RU = {
+    а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z',
+    и: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r',
+    с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'ch', ш: 'sh', щ: 'sch',
+    ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya'
+  };
+  const LEET = { '4': 'a', '@': 'a', '0': 'o', '3': 'e', '1': 'i', '5': 's', '$': 's', '8': 'b', '7': 't', '2': 'z' };
+
+  function translit(value) {
+    return value.toLowerCase().replace(/[а-яё]/g, c => RU[c] ?? c);
+  }
+  function leetNorm(value) {
+    return translit(value).replace(/[4@0315$872]/g, c => LEET[c] ?? c);
+  }
+
+  const COMMON = [
+    '123456', 'password', '123456789', '12345678', '12345', 'qwerty', 'abc123', 'football', 'monkey',
+    'letmein', '111111', '1234567', 'welcome', 'admin', '1234567890', 'iloveyou', '000000', 'password1',
+    'qwerty123', 'dragon', 'sunshine', 'princess', 'master', '654321', '1q2w3e4r', 'qazwsx', '123qwe',
+    'qwertyuiop', '1qaz2wsx', 'zaq12wsx', 'superman', 'batman', 'trustno1', 'passw0rd', 'p@ssw0rd', 'pass',
+    'login', 'root', 'guest', 'test', 'test123', '123123', '112233', '121212', '131313', '777777', '888888',
+    '999999', '5201314', '141414', '228228', 'пароль', 'привет', 'йцукен', 'йцукенг', 'любовь', 'наташа',
+    'влад', 'максим', 'даниял', 'кирилл', 'москва', 'россия', 'татьяна', 'андрей', 'сергей', 'дмитрий',
+    'екатерина', 'алина', 'дима', 'саша', 'маша', 'катя', 'оля', 'миша', 'артём', 'артем'
+  ];
+  const COMMON_PLAIN = new Set(COMMON.map(x => translit(x).replace(/[^a-z0-9]/g, '')));
+  const COMMON_LEET = new Set(COMMON.map(x => leetNorm(x).replace(/[^a-z0-9]/g, '')));
+
+  const WORDS = [
+    'север', 'облако', 'река', 'камень', 'сосна', 'ветер', 'чай', 'море', 'звезда', 'поле',
+    'снег', 'город', 'радуга', 'кофе', 'лес', 'мост', 'книга', 'солнце', 'луна', 'дорога',
+    'океан', 'яблоко', 'парус', 'земля', 'лампа', 'малина', 'берег', 'вишня', 'дом', 'трава',
+    'птица', 'утро', 'вечер', 'сапфир', 'пирог', 'поляна', 'мед', 'ручей', 'замок', 'зонт'
+  ];
+
+  const CONTEXT_FIELDS = [
+    ['name', 'имя'],
+    ['year', 'год рождения'],
+    ['nick', 'никнейм'],
+    ['pet', 'питомец']
+  ];
+
+  const SEQ_ROWS = [
+    'qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890',
+    'йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбю'
+  ];
+  const DATE_RE = /(?:19|20)\d{2}|\b(?:0?[1-9]|[12]\d|3[01])[.\-\/](?:0?[1-9]|1[0-2])[.\-\/](?:\d{2}|\d{4})\b|\b(?:0?[1-9]|1[0-2])[.\-\/](?:0?[1-9]|[12]\d|3[01])[.\-\/](?:\d{2}|\d{4})\b|\b(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\b|\b(?:0[1-9]|[12]\d|3[01])(?:0[1-9]|1[0-2])(?:19|20)\d{2}\b/;
+
+  function hasSequence(password) {
+    const lower = password.toLowerCase().replace(/[^a-zа-яё0-9]/g, '');
+    const latin = translit(password).replace(/[^a-z0-9]/g, '');
+    for (const row of SEQ_ROWS) {
+      const haystack = /[а-яё]/.test(row) ? lower : latin;
+      for (let i = 0; i + 4 <= row.length; i++) {
+        const part = row.slice(i, i + 4);
+        const reversed = [...part].reverse().join('');
+        if (haystack.includes(part) || haystack.includes(reversed)) return true;
+      }
+    }
+    return false;
+  }
+
+  function estimate(password, includeContext = true) {
+    const length = password.length;
+    if (!length) return { bits: 0, score: 0, warnings: [] };
+
+    const latLower = /[a-z]/.test(password);
+    const latUpper = /[A-Z]/.test(password);
+    const cyrLower = /[а-яё]/.test(password);
+    const cyrUpper = /[А-ЯЁ]/.test(password);
+    let pool = 0;
+    if (latLower && latUpper) pool += 52;
+    else if (latLower || latUpper) pool += 26;
+    if (cyrLower && cyrUpper) pool += 66;
+    else if (cyrLower || cyrUpper) pool += 33;
+    if (/\d/.test(password)) pool += 10;
+    if (/[^\p{L}\d]/u.test(password)) pool += 32;
+
+    const bits = Math.max(0, Math.round(length * Math.log2(pool || 1)));
+    const warnings = [];
+
+    const plain = translit(password).replace(/[^a-z0-9]/g, '');
+    const leeted = leetNorm(password).replace(/[^a-z0-9]/g, '');
+    const stem = password.replace(/[^\p{L}\p{N}]+$/u, '').replace(/\d+$/g, '');
+    const leetedStem = leetNorm(stem).replace(/[^a-z0-9]/g, '');
+    const plainStem = plain.replace(/\d+$/g, '');
+
+    const commonHit = COMMON_PLAIN.has(plain) || COMMON_PLAIN.has(plainStem) ||
+      COMMON_LEET.has(leeted) || COMMON_LEET.has(leetedStem);
+    if (commonHit) warnings.push('Похоже на распространённый пароль или его простую мутацию.');
+
+    const sequenceHit = hasSequence(password);
+    if (sequenceHit) warnings.push('Обнаружен известный шаблон: клавиатурная последовательность или ряд цифр.');
+
+    const dateHit = DATE_RE.test(password);
+    if (dateHit) warnings.push('В пароле есть дата, год или другое четырёхзначное число.');
+
+    const repeatHit = /(.)\1{2,}/u.test(password) || /(.{2,4})\1+/u.test(password);
+    if (repeatHit) warnings.push('Есть повторяющиеся символы или группы символов.');
+
+    if (length < 8) warnings.push('Пароль слишком короткий: меньше 8 символов.');
+
+    let personalLabels = [];
+    if (includeContext) {
+      const haystack = [password.toLowerCase(), plain, leeted];
+      for (const [id, label] of CONTEXT_FIELDS) {
+        const raw = $(id).value.trim();
+        if (raw.length < 2) continue;
+        const variants = [...new Set([
+          raw.toLowerCase(),
+          translit(raw).replace(/[^a-z0-9]/g, ''),
+          leetNorm(raw).replace(/[^a-z0-9]/g, '')
+        ])].filter(v => v.length >= 2);
+        if (variants.some(v => haystack.some(h => h.includes(v)))) personalLabels.push(label);
+      }
+      if (personalLabels.length) {
+        warnings.push('Пароль содержит личные данные: ' + personalLabels.join(', ') + '.');
+        if (personalLabels.includes('имя') && personalLabels.includes('год рождения')) {
+          warnings.push('Имя вместе с годом рождения легко угадывается даже в обратном порядке — не используйте такую комбинацию.');
+        }
+      }
+    }
+
+    let score = bits < 28 ? 0 : bits < 45 ? 1 : bits < 65 ? 2 : bits < 90 ? 3 : 4;
+    if (commonHit || sequenceHit) score = Math.min(score, 1);
+    else if (personalLabels.length || dateHit || repeatHit) score = Math.min(score, 2);
+
+    return { bits, score, warnings };
+  }
+
+  function formatTime(seconds) {
+    if (!isFinite(seconds) || seconds > 3.15e15) return 'миллиарды лет';
+    if (seconds < 1) return 'меньше секунды';
+    if (seconds < 60) return Math.max(1, Math.round(seconds)) + ' с';
+    if (seconds < 3600) return Math.round(seconds / 60) + ' мин';
+    if (seconds < 86400) return Math.round(seconds / 3600) + ' ч';
+    if (seconds < 31557600) return Math.round(seconds / 86400) + ' дн.';
+    return Math.round(seconds / 31557600).toLocaleString('ru-RU') + ' лет';
+  }
+
+  function formatUsd(seconds) {
+    if (!isFinite(seconds)) return '$∞';
+    if (seconds < 1) return '$0';
+    const usd = Math.max(1, Math.round(Math.log10(seconds + 1) * 12));
+    return '$' + usd.toLocaleString('ru-RU');
+  }
+  function formatRub(seconds) {
+    if (!isFinite(seconds)) return '₽∞';
+    if (seconds < 1) return '₽0';
+    const usd = Math.max(1, Math.round(Math.log10(seconds + 1) * 12));
+    return '₽' + Math.round(usd * USD_RUB).toLocaleString('ru-RU');
+  }
+
+  function renderWarnings(messages) {
+    const list = $('warnings');
+    list.replaceChildren();
+    if (messages.length) {
+      for (const message of messages) {
+        const li = document.createElement('li');
+        li.textContent = message;
+        list.append(li);
+      }
+    } else {
+      const li = document.createElement('li');
+      li.className = 'ok';
+      li.textContent = 'Явных проблем не найдено.';
+      list.append(li);
+    }
+  }
+
+  function renderPassword() {
+    const password = $('password').value;
+    const bar = $('bar');
+    const grade = $('grade');
+
+    if (!password) {
+      bar.style.width = '0%';
+      bar.style.background = '#3a3a3a';
+      grade.textContent = 'Введите пароль';
+      $('entropy').textContent = '—';
+      $('crack').textContent = '—';
+      $('cost').textContent = '—';
+      const list = $('warnings');
+      list.replaceChildren();
+      const li = document.createElement('li');
+      li.className = 'muted';
+      li.textContent = 'Предупреждения появятся здесь.';
+      list.append(li);
+      return;
+    }
+
+    const result = estimate(password, true);
+    bar.style.width = [8, 30, 56, 80, 100][result.score] + '%';
+    bar.style.background = BAR_COLORS[result.score];
+    grade.textContent = LABELS[result.score];
+    $('entropy').textContent = result.bits + ' бит';
+
+    const seconds = Math.pow(2, result.bits) / GPU_SPEED;
+    $('crack').textContent = formatTime(seconds);
+    $('cost').textContent = formatUsd(seconds) + ' / ' + formatRub(seconds);
+    renderWarnings(result.warnings);
+  }
+
+  // HIBP: наружу уходит только первые 5 символов SHA-1.
+  let hibpSequence = 0;
+
+  function resetHibp() {
+    hibpSequence++;
+    $('hibpResult').textContent = '';
+    $('hibpResult').className = 'muted';
+    $('hibp').disabled = false;
+  }
+
+  async function checkHIBP() {
+    const password = $('password').value;
+    const result = $('hibpResult');
+    const button = $('hibp');
+
+    if (!password) {
+      result.textContent = 'Введите пароль.';
+      result.className = 'muted';
+      return;
+    }
+    if (!(window.crypto && window.crypto.subtle)) {
+      result.textContent = 'Нет доступа к API, локальная оценка работает';
+      result.className = 'muted';
+      return;
+    }
+
+    const sequence = ++hibpSequence;
+    button.disabled = true;
+    result.textContent = 'Проверяю…';
+    result.className = 'muted';
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+
+    try {
+      const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(password));
+      const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+      const prefix = hash.slice(0, 5);
+      const suffix = hash.slice(5);
+
+      const response = await fetch('https://api.pwnedpasswords.com/range/' + prefix, {
+        method: 'GET',
+        cache: 'no-store',
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+
+      const text = await response.text();
+      let found = false;
+      for (const line of text.split(/\r?\n/)) {
+        const [lineSuffix] = line.split(':');
+        if (lineSuffix && lineSuffix.trim().toUpperCase() === suffix) {
+          found = true;
+          break;
+        }
+      }
+
+      if (sequence !== hibpSequence) return;
+      result.textContent = found ? 'Найден в утечках' : 'Не найден';
+      result.className = found ? 'bad' : 'ok';
+    } catch (error) {
+      if (sequence !== hibpSequence) return;
+      result.textContent = 'Нет доступа к API, локальная оценка работает';
+      result.className = 'muted';
+    } finally {
+      clearTimeout(timer);
+      if (sequence === hibpSequence) button.disabled = false;
+    }
+  }
+
+  // Генерация: crypto.getRandomValues с отбрасыванием неравномерных остатков.
+  function randomInt(max) {
+    const limit = Math.floor(0x100000000 / max) * max;
+    const buffer = new Uint32Array(1);
+    let value;
+    do {
+      crypto.getRandomValues(buffer);
+      value = buffer[0];
+    } while (value >= limit);
+    return value % max;
+  }
+
+  function generate() {
+    let output;
+    if (!$('random').hidden) {
+      let chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+      if ($('special').checked) chars += '!@#$%^&*_-+=?';
+      const length = Number($('length').value);
+      output = Array.from({ length }, () => chars[randomInt(chars.length)]).join('');
+    } else {
+      const count = Number($('words').value);
+      output = Array.from({ length: count }, () => WORDS[randomInt(WORDS.length)]).join('-') + randomInt(10);
+    }
+
+    $('generated').value = output;
+    const result = estimate(output, false);
+    $('generatedInfo').textContent = 'Оценка: ' + result.bits + ' бит · ' + LABELS[result.score];
+    $('copyState').textContent = '';
+  }
+
+  async function copyGenerated() {
+    const input = $('generated');
+    const value = input.value;
+    const state = $('copyState');
+    if (!value) {
+      state.textContent = 'Сначала сгенерируйте пароль.';
+      return;
+    }
+
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      }
+    } catch (error) {
+      copied = false;
+    }
+
+    if (!copied) {
+      try {
+        input.focus();
+        input.select();
+        input.setSelectionRange(0, value.length);
+        copied = document.execCommand('copy');
+      } catch (error) {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      state.textContent = 'Скопировано';
+    } else {
+      state.textContent = 'Не удалось скопировать автоматически — пароль выделен, скопируйте вручную.';
+      input.focus();
+      input.select();
+    }
+  }
+
+  function ratioText(bitsDiff) {
+    const log10 = bitsDiff * Math.log10(2);
+    if (log10 < 6) return Math.round(Math.pow(2, bitsDiff)).toLocaleString('ru-RU');
+    return '10^' + log10.toFixed(1).replace('.', ',');
+  }
+
+  function compare() {
+    const valueA = $('a').value;
+    const valueB = $('b').value;
+    if (!valueA || !valueB) {
+      $('compare').textContent = 'Введите оба пароля.';
+      return;
+    }
+
+    const a = estimate(valueA, false);
+    const b = estimate(valueB, false);
+    const diff = a.bits - b.bits;
+    const secondsA = Math.pow(2, a.bits) / GPU_SPEED;
+    const secondsB = Math.pow(2, b.bits) / GPU_SPEED;
+
+    let text = 'Пароль A: ' + a.bits + ' бит, ' + formatTime(secondsA) +
+      ' · Пароль B: ' + b.bits + ' бит, ' + formatTime(secondsB) +
+      ' · Разница: ' + Math.abs(diff) + ' бит. ';
+
+    if (diff === 0) {
+      text += 'Стойкость примерно одинаковая.';
+    } else {
+      const leader = diff > 0 ? 'A' : 'B';
+      const absDiff = Math.abs(diff);
+      text += leader + ' надёжнее примерно в ' + ratioText(absDiff) + ' раз' +
+        (absDiff * Math.log10(2) >= 6 ? ' (это 2^' + absDiff + ').' : '.');
+    }
+    $('compare').textContent = text;
+  }
+
+  for (let n = 12; n <= 64; n++) $('length').append(new Option(String(n), String(n)));
+
+  $('show').addEventListener('click', () => {
+    const input = $('password');
+    const reveal = input.type === 'password';
+    input.type = reveal ? 'text' : 'password';
+    $('show').textContent = reveal ? 'Скрыть' : 'Показать';
+  });
+
+  $('password').addEventListener('input', () => {
+    renderPassword();
+    resetHibp();
+  });
+  for (const [id] of CONTEXT_FIELDS) $(id).addEventListener('input', renderPassword);
+
+  $('hibp').addEventListener('click', checkHIBP);
+  $('generate').addEventListener('click', generate);
+  $('copy').addEventListener('click', copyGenerated);
+  $('a').addEventListener('input', compare);
+  $('b').addEventListener('input', compare);
+
+  document.querySelectorAll('.tabs button').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button').forEach(other => {
+        const active = other === button;
+        other.classList.toggle('active', active);
+        other.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      $('random').hidden = button.dataset.tab !== 'random';
+      $('phrase').hidden = button.dataset.tab !== 'phrase';
+    });
+  });
+
+  // Совместимость с inline-обработчиками из старых копий страницы.
+  window.analyze = renderPassword;
+  window.checkHIBP = checkHIBP;
+
+  renderPassword();
+})();
+</script>
+</body>
+</html>
